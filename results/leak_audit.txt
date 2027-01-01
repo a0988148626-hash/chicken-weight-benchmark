@@ -1,0 +1,7 @@
+# audit_leak.py output (frozen ResNet50 features + ridge, 5-fold CV, seeds 100-104)
+# imgs224.npy rebuilt with PIL bilinear resize to 224x224; dataset xiannovoa/poultry-weight-dataset, 4761 images
+images with mirror copy 33.9%  with mirror copy of SAME weight 33.8% cross-weight mirror pairs 6
+share in cluster>1: 35.9%  clusters 3888
+random MAE 99.7±0.4 MAPE 21.3±0.1 R2 0.816 leak 29.0%
+copy MAE 103.1±0.6 MAPE 22.1±0.1 R2 0.804 leak 0.0%
+weight MAE 113.1±1.5 MAPE 24.2±0.2 R2 0.760 leak 0.3%
