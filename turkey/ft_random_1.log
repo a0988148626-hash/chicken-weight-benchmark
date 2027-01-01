@@ -1,0 +1,14 @@
+random train 2788 test 689 test birds 30 train birds 30 | birds in both 30
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ep1/10 loss 0.3931 test MAE 3.26 kg MAPE 28.7% (82s)
+ep2/10 loss 0.1952 test MAE 2.29 kg MAPE 25.6% (81s)
+ep3/10 loss 0.1521 test MAE 2.90 kg MAPE 23.9% (82s)
+ep4/10 loss 0.1334 test MAE 1.69 kg MAPE 16.3% (81s)
+ep5/10 loss 0.1060 test MAE 1.72 kg MAPE 15.9% (81s)
+ep6/10 loss 0.0931 test MAE 1.62 kg MAPE 15.5% (82s)
+ep7/10 loss 0.0805 test MAE 1.48 kg MAPE 14.6% (82s)
+ep8/10 loss 0.0697 test MAE 1.49 kg MAPE 15.2% (81s)
+ep9/10 loss 0.0630 test MAE 1.42 kg MAPE 13.9% (82s)
+ep10/10 loss 0.0609 test MAE 1.42 kg MAPE 13.8% (82s)
+FINAL ft 1.42 13.8
+FINAL median 4.89 82.1

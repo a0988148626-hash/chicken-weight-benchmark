@@ -1,0 +1,14 @@
+birdday train 2810 test 667 test birds 29 train birds 30 | birds in both 29
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ep1/10 loss 0.4101 test MAE 3.52 kg MAPE 31.1% (81s)
+ep2/10 loss 0.1944 test MAE 2.23 kg MAPE 22.0% (82s)
+ep3/10 loss 0.1540 test MAE 1.92 kg MAPE 21.6% (81s)
+ep4/10 loss 0.1354 test MAE 2.04 kg MAPE 19.3% (81s)
+ep5/10 loss 0.1158 test MAE 1.86 kg MAPE 22.2% (80s)
+ep6/10 loss 0.0961 test MAE 1.63 kg MAPE 14.8% (80s)
+ep7/10 loss 0.0874 test MAE 1.50 kg MAPE 14.2% (81s)
+ep8/10 loss 0.0751 test MAE 1.51 kg MAPE 14.1% (81s)
+ep9/10 loss 0.0693 test MAE 1.50 kg MAPE 14.0% (80s)
+ep10/10 loss 0.0718 test MAE 1.47 kg MAPE 14.0% (81s)
+FINAL ft 1.47 14.0
+FINAL median 5.02 79.7

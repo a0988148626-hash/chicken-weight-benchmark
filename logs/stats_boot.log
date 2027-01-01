@@ -1,0 +1,39 @@
+A MAPE n= 1589 clusters 82
+    Ridge 22.4–27.5 
+    FT 18.5–24.1 
+    SegBox 17.9–22.6 
+    SegMask 18.4–22.5 
+    ('FT', 'Ridge') -5.1–-2.0 P(<0)=1.000
+    ('SegBox', 'FT') -2.8–0.6 P(<0)=0.886
+    ('SegMask', 'FT') -2.9–1.2 P(<0)=0.786
+    ('SegMask', 'SegBox') -1.2–1.4 P(<0)=0.360
+A MAE n= 1589 clusters 82
+    Ridge 82.4–117.1 
+    FT 71.5–111.5 
+    SegBox 69.0–106.6 
+    SegMask 72.2–110.9 
+    ('FT', 'Ridge') -17.2–0.6 P(<0)=0.966
+    ('SegBox', 'FT') -13.4–4.5 P(<0)=0.799
+    ('SegMask', 'FT') -7.7–7.1 P(<0)=0.497
+    ('SegMask', 'SegBox') -1.1–8.9 P(<0)=0.067
+B MAPE {'Full': '16.6–22.1', 'Mask': '17.6–20.9', "('Mask', 'Full')": '-1.8–1.7'}
+B MAE {'Full': '73.7–117.5', 'Mask': '78.1–123.5', "('Mask', 'Full')": '-3.0–13.3'}
+copy clusters 3888 images in a cluster of size>1: 35.9%
+C random MAE 99.7±0.1 MAPE 21.3±0.0 R2 0.818  test-imgs with a copy in train: 28.9%
+C copy MAE 103.5±0.7 MAPE 22.1±0.2 R2 0.804  test-imgs with a copy in train: 0.0%
+C weight MAE 112.2±0.8 MAPE 24.2±0.2 R2 0.765  test-imgs with a copy in train: 0.4%
+D random n 2086 MAPE 14.4 MAE 1.48
+D birdday n 2134 MAPE 14.2 MAE 1.48
+D bird n 1949 MAPE 16.2 MAE 1.63
+D CI random MAPE 13.53–15.23
+D CI random MAE 1.36–1.60
+D CI birdday MAPE 13.55–15.14
+D CI birdday MAE 1.37–1.60
+D CI bird MAPE 14.73–18.28
+D CI bird MAE 1.35–1.91
+D diff bird - random MAPE 0.69–3.65 P(<=0)=0.001
+D diff bird - random MAE -0.10–0.40 P(<=0)=0.103
+D diff bird - birdday MAPE 0.81–3.74 P(<=0)=0.001
+D diff bird - birdday MAE -0.12–0.42 P(<=0)=0.127
+D diff birdday - random MAPE -0.73–0.51 P(<=0)=0.653
+D diff birdday - random MAE -0.09–0.08 P(<=0)=0.505

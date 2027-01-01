@@ -1,0 +1,15 @@
+train 3914 test 847
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+ep1/8 loss 0.3595 test MAE 185.4 g MAPE 31.5% (105s)
+ep2/8 loss 0.1731 test MAE 147.8 g MAPE 29.2% (102s)
+ep3/8 loss 0.1301 test MAE 170.5 g MAPE 25.7% (103s)
+ep4/8 loss 0.1048 test MAE 109.9 g MAPE 22.7% (110s)
+ep5/8 loss 0.0872 test MAE 125.8 g MAPE 21.2% (108s)
+ep6/8 loss 0.0711 test MAE 110.7 g MAPE 20.9% (118s)
+ep7/8 loss 0.0621 test MAE 112.1 g MAPE 20.4% (106s)
+ep8/8 loss 0.0587 test MAE 111.6 g MAPE 20.4% (108s)
+  0-300 g n=163: MAE 41.2 MAPE 22.3%
+  300-600 g n=515: MAE 78.6 MAPE 19.1%
+  600-1200 g n=50: MAE 158.5 MAPE 21.3%
+  1200-3000 g n=119: MAE 331.3 MAPE 22.6%
+ridge(ResNet50 frozen) same split: MAE 127.2 g MAPE 24.7%

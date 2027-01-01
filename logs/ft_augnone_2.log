@@ -1,0 +1,16 @@
+kept 2988 of 4761
+train 2417 test 571
+ep1/8 loss 0.3546 test MAE 103.5 g MAPE 34.0% (102s)
+ep2/8 loss 0.1870 test MAE 87.0 g MAPE 24.6% (101s)
+ep3/8 loss 0.1295 test MAE 79.8 g MAPE 20.7% (101s)
+ep4/8 loss 0.0957 test MAE 72.7 g MAPE 23.7% (103s)
+ep5/8 loss 0.0747 test MAE 75.4 g MAPE 23.8% (105s)
+ep6/8 loss 0.0626 test MAE 69.7 g MAPE 21.2% (104s)
+ep7/8 loss 0.0506 test MAE 69.3 g MAPE 20.9% (100s)
+ep8/8 loss 0.0442 test MAE 69.2 g MAPE 21.0% (100s)
+  0-300 g n=369: MAE 42.4 MAPE 22.1%
+  300-600 g n=157: MAE 69.9 MAPE 16.8%
+  600-1200 g n=21: MAE 252.5 MAPE 31.2%
+  1200-3000 g n=24: MAE 316.2 MAPE 22.6%
+FINAL ft 69.2 21.0
+predict-median MAE: 179.87741

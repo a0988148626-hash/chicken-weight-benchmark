@@ -1,0 +1,20 @@
+kept 2988 of 4761
+train 2489 test 499
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ep1/8 loss 0.3429 test MAE 141.9 g MAPE 30.4% (61s)
+ep2/8 loss 0.1867 test MAE 113.4 g MAPE 22.2% (61s)
+ep3/8 loss 0.1350 test MAE 103.9 g MAPE 23.7% (61s)
+ep4/8 loss 0.1131 test MAE 102.7 g MAPE 20.7% (61s)
+ep5/8 loss 0.0950 test MAE 100.0 g MAPE 19.9% (62s)
+ep6/8 loss 0.0765 test MAE 98.3 g MAPE 20.3% (60s)
+ep7/8 loss 0.0697 test MAE 96.5 g MAPE 20.6% (60s)
+ep8/8 loss 0.0641 test MAE 99.0 g MAPE 21.6% (61s)
+  0-300 g n=229: MAE 40.9 MAPE 21.7%
+  300-600 g n=197: MAE 74.6 MAPE 19.1%
+  600-1200 g n=37: MAE 166.0 MAPE 24.1%
+  1200-3000 g n=36: MAE 533.1 MAPE 32.0%
+FINAL ft 99.0 21.6
+predict-median MAE: 218.6473
+FINAL ridge 101.0 23.4
+FINAL median 218.6 52.1
+ridge(ResNet50 frozen) same split: MAE 101.0 g MAPE 23.4%
