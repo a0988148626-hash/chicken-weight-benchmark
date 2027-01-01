@@ -46,7 +46,7 @@ No raw images, datasets, cached feature arrays (`*.npy`), per-image predictions 
 | Data | Source | Note |
 |---|---|---|
 | Chicken weight images | Hugging Face `xiannovoa/poultry-weight-dataset` (merged from Mendeley Data `zrs8kk9dvr`, CC BY 4.0, and the Roboflow Universe project "broiler live weight by semantic segmentation" by M. F. Abdelshafie, CC BY 4.0 per its project page) | 4,761 images in `labels.csv`. Dataset revision `789183841665f8af6882f3bfa958e28ea5cc34f2` (last modified 2026-03-28 on the Hub) is the one resolved when `results/leak_audit.txt` was produced. The dataset card states MIT, but the content derives from the two sources above, whose CC BY 4.0 licences require attribution. |
-| Turkey RGB-D | Molins, Palazzetti & Casella (2026), Penn State Data Commons, doi:10.26208/mgqv-9y15 | Use the licence on the original source page |
+| Turkey RGB-D | Molins, Palazzetti & Casella (2026), Penn State Data Commons, doi:10.26208/mgqv-9y15 | No access constraints. The terms of use do not explicitly permit redistribution; they allow use on the user's own hardware and ask users to notify the data provider annually of value-adding work. Read the full metadata on the source page before reuse |
 | Broiler feature table | https://github.com/GoldfishFive/MFF-GBDT (Li et al., 2023, *Animals* 13, 3721) | No licence stated; ask the authors before reuse. The repository revision that was used was not recorded. |
 | Gas sensor drift | UCI Machine Learning Repository, dataset 270 | CC BY 4.0 |
 
