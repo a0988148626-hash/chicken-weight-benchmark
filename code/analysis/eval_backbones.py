@@ -25,7 +25,7 @@ for nm,f in feats.items():
 T=np.concatenate([y[te] for _,te in splits]); G=T.copy()
 FT=np.concatenate([np.load(W+f"pred_seed{s}.npz")["y_pred"].astype(float) for s in range(3)])
 rng=np.random.RandomState(0); ugc,inv=np.unique(G,return_inverse=True); n=len(ugc); cnt=np.bincount(inv,minlength=n).astype(float)
-E={nm:np.bincount(inv,weights=np.abs(p-T)/T*100,minlength=n) for nm,p in preds.items()}; E["微調 ResNet18"]=np.bincount(inv,weights=np.abs(FT-T)/T*100,minlength=n)
+E={nm:np.bincount(inv,weights=np.abs(p-T)/T*100,minlength=n) for nm,p in preds.items()}; E["Fine-tuned ResNet18"]=np.bincount(inv,weights=np.abs(FT-T)/T*100,minlength=n)
 base="ResNet50 (a1_in1k)"; draws=[rng.randint(0,n,n) for _ in range(5000)]
 out={"res":res,"diff_vs_resnet50":{},"diff_vs_ft":{},"pooled_mape":{}}
 for nm in E:
@@ -34,8 +34,8 @@ for nm in E:
         d=np.array([(E[nm][s].sum()-E[base][s].sum())/cnt[s].sum() for s in draws]); out["diff_vs_resnet50"][nm]=[float(E[nm].sum()/cnt.sum()-E[base].sum()/cnt.sum()),*np.percentile(d,[2.5,97.5]).tolist()]
         print("pooled MAPE diff %s − ResNet50: %.2f (%.2f, %.2f)"%(nm,*out["diff_vs_resnet50"][nm]))
 for nm in E:
-    if nm!="微調 ResNet18":
-        d=np.array([(E[nm][s].sum()-E["微調 ResNet18"][s].sum())/cnt[s].sum() for s in draws]); out["diff_vs_ft"][nm]=[float(E[nm].sum()/cnt.sum()-E["微調 ResNet18"].sum()/cnt.sum()),*np.percentile(d,[2.5,97.5]).tolist()]
-        print("pooled MAPE diff %s − 微調 ResNet18: %.2f (%.2f, %.2f)"%(nm,*out["diff_vs_ft"][nm]))
+    if nm!="Fine-tuned ResNet18":
+        d=np.array([(E[nm][s].sum()-E["Fine-tuned ResNet18"][s].sum())/cnt[s].sum() for s in draws]); out["diff_vs_ft"][nm]=[float(E[nm].sum()/cnt.sum()-E["Fine-tuned ResNet18"].sum()/cnt.sum()),*np.percentile(d,[2.5,97.5]).tolist()]
+        print("pooled MAPE diff %s − Fine-tuned ResNet18: %.2f (%.2f, %.2f)"%(nm,*out["diff_vs_ft"][nm]))
 print({k:round(v,2) for k,v in out["pooled_mape"].items()})
 json.dump(out,open(W+"report/backbones_results.json","w"),ensure_ascii=False)

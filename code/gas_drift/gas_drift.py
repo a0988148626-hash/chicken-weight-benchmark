@@ -36,9 +36,9 @@ for proto in ("b1","roll"):
             seeds=(0,1,2) if m in ("RF","MLP") else (0,)
             for s in seeds:
                 # 1) raw: global standardization fitted on training data
-                sc=StandardScaler().fit(X[tr]); mdl=mk(m,s).fit(sc.transform(X[tr]),y[tr]); rec((proto,m,"原始標準化"),k,mdl.predict(sc.transform(X[te])),y[te])
+                sc=StandardScaler().fit(X[tr]); mdl=mk(m,s).fit(sc.transform(X[tr]),y[tr]); rec((proto,m,"Raw standardization"),k,mdl.predict(sc.transform(X[te])),y[te])
                 # 2) per-batch normalisation (train batches each normalised by own stats; test batch by its own, label-free)
-                mdl=mk(m,s).fit(Xb[tr],y[tr]); rec((proto,m,"逐批標準化"),k,mdl.predict(Xb[te]),y[te])
+                mdl=mk(m,s).fit(Xb[tr],y[tr]); rec((proto,m,"Per-batch standardization"),k,mdl.predict(Xb[te]),y[te])
                 # 3) CORAL on globally standardised data: align train covariance to test batch covariance (unlabelled)
                 Xs=sc.transform(X[tr]); Xt=sc.transform(X[te]); Xa=coral(Xs,Xt); mdl=mk(m,s).fit(Xa,y[tr]); rec((proto,m,"CORAL"),k,mdl.predict(Xt),y[te])
         print(proto,k,round(time.time()-t0),"s",flush=True)
@@ -56,7 +56,7 @@ for k in range(2,11):
     votes=np.zeros((te.sum(),7))
     for j in clfs:
         for i,pj in enumerate(P[j]): votes[i,pj]+=w[j]
-    rec(("roll","SVM集成","加權集成"),k,votes.argmax(1),y[te])
+    rec(("roll","SVM ensemble","Weighted ensemble"),k,votes.argmax(1),y[te])
 out={"|".join(k):{str(kk):np.mean(v,0).tolist() for kk,v in d.items()} for k,d in res.items()}
 json.dump(out,open("/home/user/work/report/gas_drift_results.json","w"),ensure_ascii=False)
 print("\n%-6s %-8s %-10s  acc(mean 2-10)  balAcc  | per-batch acc"%("proto","model","method"))

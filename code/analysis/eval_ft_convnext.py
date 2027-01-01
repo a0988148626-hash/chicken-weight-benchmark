@@ -16,7 +16,7 @@ from sklearn.pipeline import make_pipeline
 df=pd.read_csv(W+"data_hf/labels.csv"); y=df.weight.values.astype(float); g=df.weight.values
 keep=np.load(W+"scale_score.npy")<0.25; kidx=np.where(keep)[0]; gk=g[kidx]; ug=np.unique(gk)
 FZ={}
-for nm,f in (("DINOv2 凍結","feats_vit_small_patch14_dinov2.lvd142m.npy"),("ConvNeXt-T 凍結","feats_convnext_tiny.fb_in22k_ft_in1k.npy")):
+for nm,f in (("DINOv2 frozen","feats_vit_small_patch14_dinov2.lvd142m.npy"),("ConvNeXt-T frozen","feats_convnext_tiny.fb_in22k_ft_in1k.npy")):
     F=np.load(W+f); P=[]
     for s in range(3):
         r=np.random.RandomState(s); te_g=set(r.choice(ug,int(len(ug)*0.2),replace=False)); te=np.array([v in te_g for v in gk]); tr=~te
@@ -28,7 +28,7 @@ draws=[rng.randint(0,n,n) for _ in range(5000)]
 out={"seeds":S.tolist(),"pooled":{}, "diff":{}}
 cands={"ResNet18":R,"ConvNeXt-T":C,**FZ}
 for nm,p in cands.items(): out["pooled"][nm]=[float(E(p).sum()/cnt.sum()),float(E(p,True).sum()/cnt.sum())]
-for a,b in (("ConvNeXt-T","ResNet18"),("ConvNeXt-T","DINOv2 凍結"),("ConvNeXt-T","ConvNeXt-T 凍結")):
+for a,b in (("ConvNeXt-T","ResNet18"),("ConvNeXt-T","DINOv2 frozen"),("ConvNeXt-T","ConvNeXt-T frozen")):
     for j,mae in enumerate((False,True)):
         ea,eb=E(cands[a],mae),E(cands[b],mae); d=np.array([(ea[s].sum()-eb[s].sum())/cnt[s].sum() for s in draws])
         pt=ea.sum()/cnt.sum()-eb.sum()/cnt.sum(); ci=np.percentile(d,[2.5,97.5]); out["diff"][f"{a}|{b}|{'MAE' if mae else 'MAPE'}"]=[float(pt),float(ci[0]),float(ci[1])]

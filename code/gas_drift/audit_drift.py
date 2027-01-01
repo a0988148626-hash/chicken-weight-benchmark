@@ -1,4 +1,4 @@
-# 獨立重寫（不引用 gas_drift.py）：核對表 2 中 LR、SVM 的 18 格與加權集成
+# Independent re-implementation (does not import gas_drift.py): checks the 18 LR and SVM cells of Table 2 and the weighted ensemble
 import numpy as np, glob
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
@@ -13,9 +13,9 @@ def mean_acc(proto,model,method):
     accs=[]
     for k in range(2,11):
         tr=(B==1) if proto=="b1" else (B<k); te=B==k
-        if method=="原始標準化":
+        if method=="Raw standardization":
             m,s=X[tr].mean(0),X[tr].std(0); Xtr,Xte=z(X[tr],m,s),z(X[te],m,s)
-        elif method=="逐批標準化":
+        elif method=="Per-batch standardization":
             Xtr=np.vstack([ (X[B==j]-X[B==j].mean(0))/(X[B==j].std(0)+1e-8) for j in np.unique(B[tr])]); Xte=(X[te]-X[te].mean(0))/(X[te].std(0)+1e-8)
             ytr_order=np.concatenate([Y[B==j] for j in np.unique(B[tr])])
         else:
@@ -23,13 +23,13 @@ def mean_acc(proto,model,method):
             Cs=np.cov(Xs.T)+np.eye(128); Ct=np.cov(Xt.T)+np.eye(128)
             def msq(C,p): w,V=np.linalg.eigh(C); return (V*w**p)@V.T
             Xtr=Xs@(msq(Cs,-0.5)@msq(Ct,0.5)); Xte=Xt
-        ytr=Y[tr] if method!="逐批標準化" else ytr_order
+        ytr=Y[tr] if method!="Per-batch standardization" else ytr_order
         clf=LogisticRegression(max_iter=3000) if model=="LR" else SVC(C=10,gamma="scale")
         accs.append((clf.fit(Xtr,ytr).predict(Xte)==Y[te]).mean())
     return np.mean(accs)
 out={}
 for model in ("LR","SVM"):
-    for method in ("原始標準化","逐批標準化","CORAL"):
+    for method in ("Raw standardization","Per-batch standardization","CORAL"):
         for proto in ("b1","roll"):
             out[(model,method,proto)]=mean_acc(proto,model,method); print(model,method,proto,"%.3f"%out[(model,method,proto)],flush=True)
 # weighted ensemble
