@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the manuscript (in preparation); this entry will be updated once a preprint or DOI exists."
+title: "chicken-weight-benchmark: code, logs and predictions for leakage-aware benchmarking of single-image body-weight regression for chickens"
+type: software
+authors:
+  - family-names: Pan
+    given-names: Ryan
+repository-code: "https://github.com/a0988148626-hash/chicken-weight-benchmark"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Leakage-aware benchmarking of single-image body-weight regression for chickens on public data: effects of backbone, input processing and evaluation protocol"
+  authors:
+    - family-names: Pan
+      given-names: Ryan
+  notes: "Manuscript in preparation"

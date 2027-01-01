@@ -1,0 +1,16 @@
+# Versions marked (pinned) match the environment in which the leakage audit and
+# ResNet50 feature extraction were re-run (Python 3.13); the others are unpinned.
+numpy
+pandas
+pillow
+scipy
+scikit-learn==1.10.0   # (pinned)
+torch==2.16.0          # (pinned)
+torchvision==0.29.2    # (pinned)
+timm==1.0.32           # (pinned)
+huggingface_hub
+transformers           # CLIP scale filter (code/weight/clip_scale.py)
+matplotlib             # figures
+ultralytics>=8.4,<8.5  # YOLO detection (AGPL-3.0)
+opencv-python          # only where cv2 is imported
+python-docx            # only audit2.py / audit3.py (read an internal report that is not included)

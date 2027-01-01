@@ -45,54 +45,71 @@ No raw images, datasets or cached feature arrays (`*.npy`) are redistributed her
 
 | Data | Source | Note |
 |---|---|---|
-| Chicken weight images | Hugging Face `xiannovoa/poultry-weight-dataset` (merged from Mendeley Data `zrs8kk9dvr` and a Roboflow Universe project) | Repository card states MIT, but the content derives from the two sources; check their licences before commercial use. <!-- TODO(author): record the dataset revision/commit and download date used --> |
+| Chicken weight images | Hugging Face `xiannovoa/poultry-weight-dataset` (merged from Mendeley Data `zrs8kk9dvr` and a Roboflow Universe project) | 4,761 images in `labels.csv`. Dataset revision `789183841665f8af6882f3bfa958e28ea5cc34f2` (last modified 2026-03-28 on the Hub) is the one resolved when `results/leak_audit.txt` was produced. The dataset card states MIT, but the content derives from the two sources; check their licences before commercial use. |
 | Turkey RGB-D | Molins, Palazzetti & Casella (2026), Penn State Data Commons, doi:10.26208/mgqv-9y15 | Use the licence on the original source page |
-| Broiler feature table | https://github.com/GoldfishFive/MFF-GBDT (Li et al., 2023, *Animals* 13, 3721) | No licence stated; ask the authors before reuse. <!-- TODO(author): record commit --> |
+| Broiler feature table | https://github.com/GoldfishFive/MFF-GBDT (Li et al., 2023, *Animals* 13, 3721) | No licence stated; ask the authors before reuse <!-- TODO(author): record the commit you used --> |
 | Gas sensor drift | UCI Machine Learning Repository, dataset 270 | CC BY 4.0 |
 
-What **is** shared here: training logs, result JSON files, test-set predictions (`y_true`, `y_pred`, `idx`) for every reported run, and the code to regenerate tables and figures from them. <!-- TODO(author): confirm that publishing per-image predictions/indices is permitted by the dataset licences. -->
+Shared here: training logs, result JSON files, test-set predictions (`y_true`, `y_pred`, `idx`) for the reported runs, the leakage-audit output, and the code to regenerate tables and figures from them. <!-- TODO(author): confirm that publishing per-image predictions and indices is permitted by the licences of the source datasets. -->
 
-Not shared: the custom poultry detector weights used for cropping (`yolo_w/`, `yolo_v2/`). <!-- TODO(author): state why (size/licence/training data) and whether the main results can be reproduced without them (e.g. via the no-crop variants). -->
+Not shared: the custom poultry detector weights used for cropping (`yolo_w/`, `yolo_v2/`). <!-- TODO(author): state why (size, licence, training data) and whether the main results can be reproduced without them. The frozen-backbone, ResNet18/ConvNeXt-T/DINOv2 fine-tuning and augmentation experiments do not read the crop arrays; only the detection-crop variants do. -->
 
 ## Reproducing
 ### Environment
-Scripts were run on a 4-core CPU container (Python 3.13, PyTorch 2.16, timm, scikit-learn, Ultralytics 8.4). <!-- TODO(author): add requirements.txt (pip freeze of the run environment) and reference it here: `pip install -r requirements.txt` -->
+Scripts were run on a 4-core CPU container (Python 3.13, PyTorch 2.16, timm, scikit-learn, Ultralytics 8.4). `pip install -r requirements.txt` installs the same main versions where pinned.
 
 ### Paths
-Paths are hard-coded to `/home/user/work/` (data in `data_hf/`, cached features in the same folder); a few scripts also use `/home/user/turkey/`, `/home/user/yolo_w/` and `/home/user/yolo_v2/`. Edit the path constants at the top of each script (search for `/home/user`). <!-- TODO(author): ideally replace by one WORKDIR environment variable. -->
+Paths are hard-coded to `/home/user/work/` (data in `data_hf/`, cached arrays in the same folder; analysis scripts also read `report/`); a few scripts also use `/home/user/turkey/`, `/home/user/yolo_w/`, `/home/user/yolo_v2/` and `/home/user/mff/`. Edit the path constants at the top of each script (search for `/home/user`). Scripts that take `data_hf` as an argument expect to be run from the working folder.
 
 ### Order of steps
-<!-- TODO(author): verify each step and map it to the table/figure in the manuscript. Draft based on file names and the run_*.sh scripts: -->
-1. **Download data**: `python code/weight/dl_hf.py`
-2. **Preprocess**: scale filter `code/weight/clip_scale.py`; detection/cropping `yolo_boxes*.py`, `make_crops*.py`; segmentation `make_seg.py`
-3. **Frozen-backbone comparison**: `bash code/analysis/run_backbones.sh` (EfficientNet-B0, ConvNeXt-T, DINOv2-S, CLIP ViT-B/32, ResNet18 features; ResNet50 features are produced by `code/weight/weight_feat.py`), then `code/analysis/eval_backbones.py`
-4. **Fine-tuning** (seeds 0, 1, 2): `code/weight/ft_weight*.py` (ResNet18 variants); `bash code/analysis/run_ft_bb.sh <model> <tag> <lr>` (ConvNeXt-T); `bash code/analysis/run_ft_dino.sh` (DINOv2); `bash code/analysis/run_ft_aug.sh` (augmentation comparison)
-5. **Statistics and audits**: `code/analysis/stats_boot.py` (cluster bootstrap), `audit_leak.py`, `audit2.py`, `audit3.py` (leakage decomposition), `broiler_feat.py`
-6. **Turkey and gas-drift tasks**: `code/turkey/`, `code/gas_drift/`
-7. **Figures**: `python figures_en/make_figures_en.py`
+The order below follows the input and output files of each script (what it loads and saves). It has not been re-run end to end; the leakage audit (step 6) and feature extraction (step 2) were re-run for this README.
+1. **Download data**: `python code/weight/dl_hf.py data_hf`
+2. **ResNet50 features**: `python code/weight/weight_feat.py data_hf feats_resnet50.npy resnet50.a1_in1k`
+3. **224x224 images**: `python code/weight/make_imgs224.py` (writes `imgs224.npy`)
+4. **Scale filter**: the first fine-tuning script creates `imgs384x192.npy` (cache); then `python code/weight/clip_scale.py` writes `scale_score.npy` (images with score below 0.25 are kept)
+5. **Input variants**: detection boxes `yolo_boxes.py` / `yolo_boxes_v2.py` then `make_crops.py` / `make_crops_v2.py`; segmentation `make_seg.py` (needs the custom YOLO weights, see above)
+6. **Leakage audit**: `python code/analysis/audit_leak.py` (reads `feats_resnet50.npy`, `imgs224.npy`; output in `results/leak_audit.txt`)
+7. **Frozen backbones**: `bash code/analysis/run_backbones.sh`, then `python code/analysis/eval_backbones.py`
+8. **Fine-tuning, seeds 0, 1, 2** (each writes `pred_*_seed<k>.npz`): ResNet18 `code/weight/ft_weight_seed_pred.py`; segmentation inputs `ft_weight_seg.py`; full vs masked `ft_weight_all.py`; ConvNeXt-T `bash code/analysis/run_ft_bb.sh`; DINOv2 `bash code/analysis/run_ft_dino.sh`; augmentation `bash code/analysis/run_ft_aug.sh`
+9. **Evaluation and statistics**: `eval_ft_convnext.py`, `eval_ft_dino.py`, `eval_aug.py`, `stats_boot.py` (cluster bootstrap), `audit2.py`, `audit3.py`, `geom_check.py`, `broiler_feat.py`. Note: `audit2.py` and `audit3.py` read tables from an internal Chinese-language report (`.docx`) that is not included in this repository, so they cannot be run as is.
+10. **Other tasks**: `code/turkey/`, `code/gas_drift/`
+11. **Figures**: `python figures_en/make_figures_en.py`
 
 Seeds 0, 1, 2 define the weight-grouped splits (20% of distinct weight values as test set). Fine-tuning takes about 13, 47 and 60 minutes per seed for ResNet18, ConvNeXt-T and DINOv2 on this hardware.
 
-### Note on `imgs224.npy`
-`audit_leak.py` and `stats_boot.py` read `imgs224.npy` (all images resized to 224x224 RGB, `uint8`, shape `(N, 224, 224, 3)`, same row order as `labels.csv`), but no script in this repository creates it. <!-- TODO(author): add the script you used, or state the resize method. The leakage numbers above were reproduced with a plain bilinear `PIL` resize to 224x224, because the audit compares 16x16 grayscale thumbnails and is insensitive to this choice. -->
+### Which scripts produce the reported predictions?
+The analysis and figure scripts read only these prediction files, so these are the scripts behind the reported numbers:
 
-### Which script version is final?
-<!-- TODO(author): several variants exist (ft_weight_crop / cropv2 / seed / seed_pred / 384 / noscale ...). List which one produced each reported number. -->
+| Prediction files | Script |
+|---|---|
+| `pred_seed*.npz` | `code/weight/ft_weight_seed_pred.py` |
+| `pred_segbox_seed*.npz`, `pred_segmask_seed*.npz` | `code/weight/ft_weight_seg.py` |
+| `pred_allfull_seed*.npz`, `pred_allmask_seed*.npz` | `code/weight/ft_weight_all.py` |
+| `pred_convnext_seed*.npz`, `pred_dino_seed*.npz` | `code/analysis/ft_weight_bb.py` |
+| `pred_augnone_seed*.npz`, `pred_augstrong_seed*.npz` | `code/analysis/ft_weight_aug.py` |
+
+The other fine-tuning variants (`ft_weight.py`, `_384`, `_crop`, `_cropv2`, `_noscale`, `_seed`) write logs under `logs/` but no prediction files that the analysis reads.
 
 ### Results map
-<!-- TODO(author): fill in -->
-| Manuscript item | Files |
-|---|---|
-| Table 1 | `results/...` |
-| Figure 2 | `figures_en/fig2_pred_vs_true.png`, `predictions/...` |
+| File | Content | Produced by |
+|---|---|---|
+| `results/backbones_results.json` | Frozen backbones with ridge head, per seed | `eval_backbones.py` |
+| `results/ft_convnext_results.json` | ResNet18 vs ConvNeXt-T (fine-tuned and frozen), pooled | `eval_ft_convnext.py` |
+| `results/ft_dino_results.json` | ResNet18 / ConvNeXt-T / DINOv2 fine-tuned, per seed, bins | `eval_ft_dino.py` |
+| `results/aug_results.json` | Augmentation comparison | `eval_aug.py` |
+| `results/stats_boot_results.json`, `logs/stats_boot.log` | Cluster-bootstrap intervals | `stats_boot.py` |
+| `results/leak_audit.txt` | Leakage audit | `audit_leak.py` |
+| `results/gas_drift_results.json`, `results/gas_results.txt` | Gas-sensor drift | `code/gas_drift/` |
+| `figures_en/fig1`-`fig5` | Dataset, predicted vs true, bias by weight bin, model comparison, protocols | `make_figures_en.py` |
+
+<!-- TODO(author): add the manuscript table and figure numbers next to these rows once the manuscript is final. Some keys in results/*.json are in Chinese (for example the augmentation names); translate them if you regenerate the files. -->
 
 ## Licence and third-party terms
 The code in this repository is released under the MIT licence (see `LICENSE`). Data and third-party models keep their own licences. YOLO11 weights/library are AGPL-3.0.
 
 ## Citation
-<!-- TODO(author): replace once a preprint/DOI exists (Zenodo can mint one from a GitHub release). Suggested CITATION.cff to add alongside. -->
-If you use this code, please cite the manuscript (in preparation):
+See `CITATION.cff`. If you use this code, please cite the manuscript (in preparation):
 Pan, R. *Leakage-aware benchmarking of single-image body-weight regression for chickens on public data: effects of backbone, input processing and evaluation protocol.* Manuscript in preparation.
 
 ## AI-assistance disclosure
-<!-- TODO(author): if generative AI tools were used to write or edit code, README or manuscript, say so here and in the journal's declaration (required by Computers and Electronics in Agriculture at submission). -->
+<!-- TODO(author): state here whether generative AI tools were used to write or edit code, this README or the manuscript, and repeat it in the journal's declaration (Computers and Electronics in Agriculture requires it at submission). The README expansion, leakage-audit re-run and several helper scripts in this repository (`make_imgs224.py`, `requirements.txt`, `CITATION.cff`) were prepared with an AI assistant. -->
