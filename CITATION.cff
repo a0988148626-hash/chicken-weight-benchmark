@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the manuscript (in preparation); this entry will be updated once a preprint or DOI exists."
 title: "chicken-weight-benchmark: code, logs and predictions for leakage-aware benchmarking of single-image body-weight regression for chickens"
 type: software
+doi: 10.5281/zenodo.25859606
 authors:
   - family-names: Pan
     given-names: Ryan
