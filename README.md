@@ -91,18 +91,21 @@ The analysis and figure scripts read only these prediction files (not included; 
 The other fine-tuning variants (`ft_weight.py`, `_384`, `_crop`, `_cropv2`, `_noscale`, `_seed`) write logs under `logs/` but no prediction files that the analysis reads.
 
 ### Results map
-| File | Content | Produced by |
-|---|---|---|
-| `results/backbones_results.json` | Frozen backbones with ridge head, per seed | `eval_backbones.py` |
-| `results/ft_convnext_results.json` | ResNet18 vs ConvNeXt-T (fine-tuned and frozen), pooled | `eval_ft_convnext.py` |
-| `results/ft_dino_results.json` | ResNet18 / ConvNeXt-T / DINOv2 fine-tuned, per seed, bins | `eval_ft_dino.py` |
-| `results/aug_results.json` | Augmentation comparison | `eval_aug.py` |
-| `results/stats_boot_results.json`, `logs/stats_boot.log` | Cluster-bootstrap intervals | `stats_boot.py` |
-| `results/leak_audit.txt` | Leakage audit | `audit_leak.py` |
-| `results/gas_drift_results.json`, `results/gas_results.txt` | Gas-sensor drift | `code/gas_drift/` |
-| `figures_en/fig1`-`fig5` | Dataset, predicted vs true, bias by weight bin, model comparison, protocols | `make_figures_en.py` (needs the prediction files, which are regenerated locally) |
+| Manuscript item | File | Content | Produced by |
+|---|---|---|---|
+| Table 2 | `results/gas_drift_results.json`, `results/gas_results.txt` | Gas-sensor drift (supplementary task) | `code/gas_drift/` |
+| Table 6 | `results/stats_boot_results.json`, `logs/stats_boot.log` | Pairwise comparisons with cluster-bootstrap intervals | `stats_boot.py` |
+| Table 8 | `results/backbones_results.json` | Frozen backbones with ridge head, per seed | `eval_backbones.py` |
+| Table 9 | `results/ft_convnext_results.json`, `results/ft_dino_results.json` | Fine-tuned ResNet18 / ConvNeXt-T / DINOv2, per seed and pooled | `eval_ft_convnext.py`, `eval_ft_dino.py` |
+| Table 10 | `results/aug_results.json` | Augmentation comparison | `eval_aug.py` |
+| - | `results/leak_audit.txt` | Leakage audit (random vs copy-grouped vs weight-grouped splits) | `audit_leak.py` |
+| Figure 1 | `figures_en/fig1_dataset.png` | Dataset overview | `make_figures_en.py` |
+| Figure 2 | `figures_en/fig2_pred_vs_true.png` | Predicted vs true body weight | `make_figures_en.py` |
+| Figure 3 | `figures_en/fig3_bias_by_bin.png` | Bias by weight bin, three fine-tuned models | `make_figures_en.py` |
+| Figure 4 | `figures_en/fig4_model_comparison.png` | Model comparison, per-seed MAPE | `make_figures_en.py` |
+| Figure 5 | `figures_en/fig5_protocols.png` | Effect of the evaluation protocol (chicken, turkey, broiler feature table) | `make_figures_en.py` |
 
-<!-- TODO(author): add the manuscript table and figure numbers next to these rows once the manuscript is final. -->
+The figure scripts need the prediction files, which are regenerated locally (they are not included). Table and figure numbers follow the current manuscript draft and may change before publication.
 
 ## Licence and third-party terms
 The code in this repository is released under the MIT licence (see `LICENSE`). Data and third-party models keep their own licences. YOLO11 weights/library are AGPL-3.0.
