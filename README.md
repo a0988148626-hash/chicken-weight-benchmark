@@ -111,7 +111,7 @@ The figure scripts need the prediction files, which are regenerated locally (the
 The code in this repository is released under the MIT licence (see `LICENSE`). Data and third-party models keep their own licences. YOLO11 weights/library are AGPL-3.0.
 
 ## Citation
-The code and aggregate results are archived on Zenodo: https://doi.org/10.5281/zenodo.25859606 (see also `CITATION.cff`). If you use this code, please cite the manuscript (in preparation):
+The code and aggregate results are archived on Zenodo: https://doi.org/10.5281/zenodo.25859605 (see also `CITATION.cff`). If you use this code, please cite the manuscript (in preparation):
 Pan, R. *Leakage-aware benchmarking of single-image body-weight regression for chickens on public data: effects of backbone, input processing and evaluation protocol.* Manuscript in preparation.
 
 ## AI-assistance disclosure
