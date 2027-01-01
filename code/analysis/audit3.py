@@ -3,7 +3,7 @@ from docx import Document
 from sklearn.linear_model import RidgeCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
-W="/home/user/work/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"")
 d=Document("家禽公開資料集機器學習基準實驗報告.docx")
 T={}
 for t in d.tables:

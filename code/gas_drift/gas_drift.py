@@ -6,7 +6,7 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import balanced_accuracy_score
 from scipy.linalg import sqrtm, inv
-D="/home/user/work/data_uci/"
+import os; D=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"data_uci/")
 X=[];y=[];b=[]
 for k in range(1,11):
     for l in open(D+f"batch{k}.dat"):
@@ -58,7 +58,7 @@ for k in range(2,11):
         for i,pj in enumerate(P[j]): votes[i,pj]+=w[j]
     rec(("roll","SVM ensemble","Weighted ensemble"),k,votes.argmax(1),y[te])
 out={"|".join(k):{str(kk):np.mean(v,0).tolist() for kk,v in d.items()} for k,d in res.items()}
-json.dump(out,open("/home/user/work/report/gas_drift_results.json","w"),ensure_ascii=False)
+json.dump(out,open(os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"report/gas_drift_results.json"),"w"),ensure_ascii=False)
 print("\n%-6s %-8s %-10s  acc(mean 2-10)  balAcc  | per-batch acc"%("proto","model","method"))
 for key in sorted(res):
     pb=[np.mean([a for a,_ in res[key][k]]) for k in range(2,11)]; bb=[np.mean([a for _,a in res[key][k]]) for k in range(2,11)]

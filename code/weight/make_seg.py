@@ -1,7 +1,7 @@
 import numpy as np, pandas as pd, cv2, time
 from PIL import Image, ImageOps
 from ultralytics import YOLO
-W="/home/user/work/"; S=224
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),""); S=224
 m=YOLO("yolo11s-seg.pt"); ANIMALS=[14,15,16,17,18,19,20,21,22,23,77]
 df=pd.read_csv(W+"data_hf/labels.csv"); N=len(df)
 A_mask=np.zeros((N,S,S,3),np.uint8); A_box=np.zeros((N,S,S,3),np.uint8); F=np.zeros((N,8),np.float32)

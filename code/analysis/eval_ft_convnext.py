@@ -1,5 +1,5 @@
 import numpy as np, pandas as pd, json
-W="/home/user/work/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"")
 def L(f): z=np.load(W+f); return z["y_true"].astype(float),z["y_pred"].astype(float),z["idx"]
 T=[];R=[];C=[];S=[]
 for s in range(3):

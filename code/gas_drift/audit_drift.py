@@ -2,7 +2,7 @@
 import numpy as np, glob
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
-D="/home/user/work/data_uci/"
+import os; D=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"data_uci/")
 rows=[]
 for k in range(1,11):
     for l in open(D+f"batch{k}.dat"):

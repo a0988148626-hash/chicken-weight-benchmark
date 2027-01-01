@@ -2,7 +2,7 @@ import numpy as np, pandas as pd, json, glob, os, time
 from sklearn.linear_model import RidgeCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
-W="/home/user/work/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"")
 df=pd.read_csv(W+"data_hf/labels.csv"); y=df.weight.values.astype(float); g=df.weight.values
 keep=np.load(W+"scale_score.npy")<0.25; kidx=np.where(keep)[0]; gk=g[kidx]; ug=np.unique(gk)
 feats={"ResNet50 (a1_in1k)":W+"feats_resnet50.npy"}

@@ -59,7 +59,16 @@ Not shared: the custom poultry detector weights used for cropping (`yolo_w/`, `y
 Scripts were run on a 4-core CPU container (Python 3.13, PyTorch 2.16, timm, scikit-learn, Ultralytics 8.4). `pip install -r requirements.txt` installs the same main versions where pinned.
 
 ### Paths
-Paths are hard-coded to `/home/user/work/` (data in `data_hf/`, cached arrays in the same folder; analysis scripts also read `report/`); a few scripts also use `/home/user/turkey/`, `/home/user/yolo_w/`, `/home/user/yolo_v2/` and `/home/user/mff/`. Edit the path constants at the top of each script (search for `/home/user`). Scripts that take `data_hf` as an argument expect to be run from the working folder.
+The analysis, figure and turkey/gas-drift scripts read their folders from environment variables, with the original locations as defaults:
+
+| Variable | Default | Used for |
+|---|---|---|
+| `CWB_WORKDIR` | `/home/user/work` | working folder with `data_hf/`, cached `*.npy` files and `report/` (the `run_*.sh` scripts `cd` into it) |
+| `CWB_TURKEY` | `/home/user/turkey` | turkey data folder |
+| `CWB_YOLO_W`, `CWB_YOLO_V2` | `/home/user/yolo_w`, `/home/user/yolo_v2` | custom detector folders (`weights/best.pt`) |
+| `CWB_MFF` | `/home/user/mff/MFF-GBDT` | local copy of the MFF-GBDT repository |
+
+Example: `CWB_WORKDIR=/data/cwb python code/analysis/audit_leak.py`. The fine-tuning scripts under `code/weight/` and `code/analysis/ft_weight_*.py` use relative paths and expect to be run from the working folder (`data_hf` is passed as an argument). `audit2.py` and `audit3.py` also need an internal report file that is not included.
 
 ### Order of steps
 The order below follows the input and output files of each script (what it loads and saves). It has not been re-run end to end; the leakage audit (step 6) and feature extraction (step 2) were re-run for this README.

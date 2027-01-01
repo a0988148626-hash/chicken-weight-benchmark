@@ -1,5 +1,5 @@
 import numpy as np, json
-W="/home/user/work/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"")
 def L(f): z=np.load(W+f); return z["y_true"].astype(float),z["y_pred"].astype(float),z["idx"]
 names={"ResNet18":"pred_seed{}.npz","ConvNeXt-T":"pred_convnext_seed{}.npz","DINOv2":"pred_dino_seed{}.npz"}
 P={};S={};T=None

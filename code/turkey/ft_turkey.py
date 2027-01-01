@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 torch.set_num_threads(4)
 name,EP,SEED,SPLIT=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 torch.manual_seed(SEED); np.random.seed(SEED)
-D="/home/user/turkey/"; df=pd.read_csv(D+"linked.csv"); y=df.BW.values.astype(np.float32)
+import os; D=os.path.join(os.environ.get("CWB_TURKEY","/home/user/turkey"),""); df=pd.read_csv(D+"linked.csv"); y=df.BW.values.astype(np.float32)
 cache=D+"imgs_turkey224.npy"
 if not os.path.exists(cache):
     def ld(s):

@@ -4,7 +4,7 @@ from sklearn.linear_model import RidgeCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import KFold
-W="/home/user/work/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"")
 df=pd.read_csv(W+"data_hf/labels.csv"); y=df.weight.values.astype(float); g=df.weight.values; n=len(y)
 F=np.load(W+"feats_resnet50.npy"); A=np.load(W+"imgs224.npy",mmap_mode="r")
 def feat(a):

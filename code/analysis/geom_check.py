@@ -1,6 +1,6 @@
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
-W="/home/user/work/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"")
 df=pd.read_csv(W+"data_hf/labels.csv"); y=df.weight.values.astype(float); g=df.weight.values
 keep=np.load(W+"scale_score.npy")<0.25; F=np.load(W+"seg/seg_feats.npy"); kidx=np.where(keep)[0]
 X=F[:,[0,2,3,4,5,6]].copy(); X[:,1]=np.sqrt(X[:,1])  # has_mask, sqrt(area frac), bw, bh, fill, aspect

@@ -1,6 +1,6 @@
 import pandas as pd, numpy as np, json
 from ultralytics import YOLO
-m=YOLO("/home/user/yolo_v2/weights/best.pt"); print(m.names)
+import os; m=YOLO(os.path.join(os.environ.get("CWB_YOLO_V2","/home/user/yolo_v2"),"weights/best.pt")); print(m.names)
 df=pd.read_csv("data_hf/labels.csv"); out=[]
 paths=[f"data_hf/{f}" for f in df.image]
 for i in range(0,len(paths),64):

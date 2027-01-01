@@ -5,7 +5,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from PIL import Image
 plt.rcParams.update({"font.family":"Liberation Sans","axes.spines.top":False,"axes.spines.right":False,"font.size":9,"axes.titlesize":9.5,"axes.labelsize":9.5,"legend.fontsize":8,"xtick.labelsize":8.5,"ytick.labelsize":8.5,"axes.unicode_minus":False})
-W="/home/user/work/"; R="/home/user/work/report/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),""); R=W+"report/"
 PB=["#2a9d8f","#3b6fd4","#f0a030","#c0508a"]; PBL=["0–300","300–600","600–1200",">1200"]; PBE=[0,300,600,1200,1e9]
 BL,OR="#2563eb","#d97706"; DPI=300
 def tag(ax,s): ax.text(-0.02,1.04,s,transform=ax.transAxes,fontsize=11,fontweight="bold",va="bottom",ha="right")

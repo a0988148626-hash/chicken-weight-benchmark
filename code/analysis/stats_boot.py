@@ -4,7 +4,7 @@ from sklearn.linear_model import RidgeCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import KFold, GroupKFold
-W="/home/user/work/"; Tk="/home/user/turkey/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),""); Tk=os.path.join(os.environ.get("CWB_TURKEY","/home/user/turkey"),"")
 B=5000; rng=np.random.RandomState(0); out={}
 def ape(t,p): return np.abs(p-t)/t*100
 def cboot(groups,vals_dict,pairs,B=B):

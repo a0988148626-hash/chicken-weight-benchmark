@@ -1,5 +1,5 @@
 import numpy as np, json
-W="/home/user/work/"
+import os; W=os.path.join(os.environ.get("CWB_WORKDIR","/home/user/work"),"")
 def L(f): z=np.load(W+f); return z["y_true"].astype(float),z["y_pred"].astype(float),z["idx"]
 files={"No augmentation":"pred_augnone_seed{}.npz","Flip + brightness/contrast (original setting)":"pred_seed{}.npz","Strong augmentation":"pred_augstrong_seed{}.npz"}
 T=None;P={};S={}
