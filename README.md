@@ -17,13 +17,13 @@ Headline results (test sets, weight-grouped splits; see `results/`):
 - Fine-tuned DINOv2 is comparable to ConvNeXt-T (per-seed MAPE 18.1 / 14.5 / 14.6 vs 16.2 / 13.3 / 13.8; `results/ft_dino_results.json`).
 - Among frozen backbones with a ridge head, DINOv2 ViT-S/14 has the lowest mean MAPE (per-seed 21.4 / 19.2 / 18.1; `results/backbones_results.json`).
 - Fine-tuning improves on the ridge baseline with a cluster-bootstrap 95% interval for the MAPE difference of [-5.1, -2.0] percentage points on the scale-excluded subset, whereas differences among the input-processing variants (full image, box, mask) have intervals that include zero (`results/stats_boot_results.json`).
-- Leakage audit (`results/leak_audit.txt`; frozen ResNet50 features + ridge head, 5-fold CV, 5 seeds): 33.9% of images have a mirrored copy in the dataset (33.8% a mirrored copy with the same weight) and 35.9% belong to a cluster of near-duplicates. With random splits, 29.0% of test images have a near-duplicate in the training set, versus 0.0% for copy-grouped and 0.3% for weight-grouped splits. The corresponding errors are:
+- Leakage audit (`logs/stats_boot.log`, Table 1 of the manuscript; frozen ResNet50 features + ridge head, 5-fold CV repeated 5 times; `results/leak_audit.txt` is an independent re-run that agrees within about 1 g MAE): 33.9% of images have a mirrored copy in the dataset (33.8% a mirrored copy with the same weight) and 35.9% belong to a cluster of near-duplicates. With random splits, 28.9% of test images have a near-duplicate in the training set, versus 0.0% for copy-grouped and 0.4% for weight-grouped splits. The corresponding errors are:
 
   | Split | MAE (g) | MAPE (%) | R² | Test images with a near-duplicate in training |
   |---|---|---|---|---|
-  | Random | 99.7 ± 0.4 | 21.3 ± 0.1 | 0.816 | 29.0% |
-  | Copy-grouped | 103.1 ± 0.6 | 22.1 ± 0.1 | 0.804 | 0.0% |
-  | Weight-grouped | 113.1 ± 1.5 | 24.2 ± 0.2 | 0.760 | 0.3% |
+  | Random | 99.7 | 21.3 | 0.818 | 28.9% |
+  | Copy-grouped | 103.5 | 22.1 | 0.804 | 0.0% |
+  | Weight-grouped | 112.2 | 24.2 | 0.765 | 0.4% |
 
   With this frozen-feature baseline the inflation from duplicates alone is modest (about 0.8 MAPE points from random to copy-grouped); most of the gap to random splits (about 2.9 MAPE points) appears once whole weight values are held out.
 
@@ -100,21 +100,22 @@ The analysis and figure scripts read only these prediction files (not included; 
 The other fine-tuning variants (`ft_weight.py`, `_384`, `_crop`, `_cropv2`, `_noscale`, `_seed`) write logs under `logs/` but no prediction files that the analysis reads.
 
 ### Results map
+Numbers follow the submitted manuscript.
+
 | Manuscript item | File | Content | Produced by |
 |---|---|---|---|
-| Table 2 | `results/gas_drift_results.json`, `results/gas_results.txt` | Gas-sensor drift (supplementary task) | `code/gas_drift/` |
-| Table 6 | `results/stats_boot_results.json`, `logs/stats_boot.log` | Pairwise comparisons with cluster-bootstrap intervals | `stats_boot.py` |
-| Table 8 | `results/backbones_results.json` | Frozen backbones with ridge head, per seed | `eval_backbones.py` |
-| Table 9 | `results/ft_convnext_results.json`, `results/ft_dino_results.json` | Fine-tuned ResNet18 / ConvNeXt-T / DINOv2, per seed and pooled | `eval_ft_convnext.py`, `eval_ft_dino.py` |
-| Table 10 | `results/aug_results.json` | Augmentation comparison | `eval_aug.py` |
-| - | `results/leak_audit.txt` | Leakage audit (random vs copy-grouped vs weight-grouped splits) | `audit_leak.py` |
-| Figure 1 | `figures_en/fig1_dataset.png` | Dataset overview | `make_figures_en.py` |
-| Figure 2 | `figures_en/fig2_pred_vs_true.png` | Predicted vs true body weight | `make_figures_en.py` |
-| Figure 3 | `figures_en/fig3_bias_by_bin.png` | Bias by weight bin, three fine-tuned models | `make_figures_en.py` |
-| Figure 4 | `figures_en/fig4_model_comparison.png` | Model comparison, per-seed MAPE | `make_figures_en.py` |
-| Figure 5 | `figures_en/fig5_protocols.png` | Effect of the evaluation protocol (chicken, turkey, broiler feature table) | `make_figures_en.py` |
+| Table 1 | `results/stats_boot_results.json` (keys `C_*`), `logs/stats_boot.log`; independent re-run in `results/leak_audit.txt` | Effect of the splitting protocol (random, duplicate-cluster, weight-grouped) | `stats_boot.py`, `audit_leak.py` |
+| Table 2 | `results/backbones_results.json`, `results/ft_convnext_results.json`, `results/ft_dino_results.json`, `results/stats_boot_results.json` | Frozen and fine-tuned models, per seed, with bootstrap differences | `eval_backbones.py`, `eval_ft_convnext.py`, `eval_ft_dino.py`, `stats_boot.py` |
+| Table 3 | `results/stats_boot_results.json` (keys `A_*`, `B_*`), `results/aug_results.json`, `logs/` | Input-processing variants and augmentation | `stats_boot.py`, `eval_aug.py` |
+| Table 4 | `results/stats_boot_results.json` (keys `D_*`), `turkey/*.log` | Turkey images under three splitting protocols | `stats_boot.py`, `code/turkey/ft_turkey.py` |
+| Table S1 (Supplementary) | `results/gas_drift_results.json`, `results/gas_results.txt` | Gas-sensor drift benchmark (separate task) | `code/gas_drift/` |
+| Figure 1 | `figures_en/fig1_dataset.png` | Chicken weight dataset | `make_figures_en.py` |
+| Figure 2 | `figures_en/fig5_protocols.png` | Effect of the evaluation protocol (chicken, turkey, broiler feature table) | `make_figures_en.py` |
+| Figure 3 | `figures_en/fig4_model_comparison.png` | Test MAPE of all models | `make_figures_en.py` |
+| Figure 4 | `figures_en/fig2_pred_vs_true.png` | Predicted versus true weight | `make_figures_en.py` |
+| Figure 5 | `figures_en/fig3_bias_by_bin.png` | Bias and error by true-weight bin | `make_figures_en.py` |
 
-The figure scripts need the prediction files, which are regenerated locally (they are not included). Table and figure numbers follow the current manuscript draft and may change before publication.
+The figure scripts need the prediction files, which are regenerated locally (they are not included). The file names in `figures_en/` keep an earlier numbering; the manuscript figure numbers above are authoritative.
 
 ## Licence and third-party terms
 The code in this repository is released under the MIT licence (see `LICENSE`). Data and third-party models keep their own licences. YOLO11 weights/library are AGPL-3.0.
