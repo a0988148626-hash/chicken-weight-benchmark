@@ -1,6 +1,6 @@
 # chicken-weight-benchmark
 
-Code, logs and aggregate results for the study *Leakage-aware benchmarking of single-image body-weight regression for chickens on public data: effects of backbone, input processing and evaluation protocol* (Ryan Pan; manuscript in preparation).
+Code, logs and aggregate results for the study *Leakage-aware benchmarking of single-image body-weight regression for chickens on public data: effects of backbone, input processing and evaluation protocol* (Ryan Pan; submitted to a journal, preprint on Zenodo: https://doi.org/10.5281/zenodo.25894586).
 
 All results are **exploratory benchmarks** (three random seeds, weight-grouped splits, cluster bootstrap intervals). They should not be read as the performance of any product.
 
@@ -121,8 +121,8 @@ The figure scripts need the prediction files, which are regenerated locally (the
 The code in this repository is released under the MIT licence (see `LICENSE`). Data and third-party models keep their own licences. YOLO11 weights/library are AGPL-3.0.
 
 ## Citation
-The code and aggregate results are archived on Zenodo: https://doi.org/10.5281/zenodo.25859605 (see also `CITATION.cff`). If you use this code, please cite the manuscript (in preparation):
-Pan, R. *Leakage-aware benchmarking of single-image body-weight regression for chickens on public data: effects of backbone, input processing and evaluation protocol.* Manuscript in preparation.
+The code and aggregate results are archived on Zenodo: https://doi.org/10.5281/zenodo.25859605 (see also `CITATION.cff`). If you use this code, please cite the preprint (not peer reviewed; the manuscript has been submitted to a journal):
+Pan, R. (2027). *Leakage-aware benchmarking of single-image body-weight regression for chickens on public data: effects of backbone, input processing and evaluation protocol* (Submitted version, preprint). Zenodo. https://doi.org/10.5281/zenodo.25894586
 
 ## AI-assistance disclosure
 Generative AI (Claude, Anthropic) was used in this work: to write the experiment and analysis code in this repository, to write the code that produces the figures (the figures are plotted by code from the experimental results), to write the documentation and helper files (this README, `requirements.txt`, `CITATION.cff`, `code/weight/make_imgs224.py`), to re-run the leakage audit and translate result labels into English, and to improve the language of the manuscript. The author reviewed and edited the AI-assisted output and is responsible for the content of this repository and of the associated manuscript.
